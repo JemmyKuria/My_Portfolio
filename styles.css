@@ -1,0 +1,221 @@
+/* ==========================================================================
+   Jemimah Kuria — Portfolio v2
+   Concept: the measuring tape. Bold black numbers on bright yellow —
+   the actual tool used for a precise fit, and visually it doubles as a
+   ruler/scale, the language of charts and data. Tick marks and numbers
+   run through the page as the real structural motif, not a decoration.
+   Light, high-contrast, minimal — one type family at two extremes.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg: #faf9f5;
+  --surface: #ffffff;
+  --ink: #14110d;
+  --ink-soft: #56504a;
+  --line: #e8e3d8;
+  --yellow: #ffd100;
+  --red: #e63946;
+
+  --display: 'Archivo Black', sans-serif;
+  --sans: 'Archivo', system-ui, sans-serif;
+  --max-w: 1080px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--ink); }
+p { color: var(--ink-soft); max-width: 60ch; margin: 0 0 1.1em; }
+
+h1, h2, h3 { font-family: var(--display); margin: 0 0 0.5em; line-height: 1.05; letter-spacing: -0.01em; }
+h1 { font-size: clamp(2.6rem, 6vw, 4.6rem); }
+h2 { font-size: clamp(1.8rem, 3.5vw, 2.4rem); }
+h3 { font-size: 1.15rem; font-family: var(--sans); font-weight: 700; }
+
+.wrap { max-width: var(--max-w); margin: 0 auto; padding: 0 2rem; }
+section { padding: 5rem 0; border-bottom: 1px solid var(--line); }
+section:last-of-type { border-bottom: none; }
+
+/* ---------- top nav ---------- */
+
+.topnav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+.topnav .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 68px;
+}
+.logo {
+  font-family: var(--display);
+  font-size: 1.1rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+.navlinks { display: flex; gap: 2rem; list-style: none; margin: 0; padding: 0; }
+.navlinks a {
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--ink);
+  padding: 0.3rem 0;
+  border-bottom: 3px solid transparent;
+}
+.navlinks a:hover, .navlinks a.active { border-color: var(--yellow); }
+.menu-toggle {
+  display: none;
+  background: none;
+  border: 2px solid var(--ink);
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 0.8rem;
+  padding: 0.4rem 0.7rem;
+}
+
+/* ---------- ruler / measuring-tape signature ---------- */
+
+.ruler {
+  width: 100%;
+  height: 34px;
+  margin: 2rem 0;
+}
+.ruler svg { width: 100%; height: 100%; display: block; }
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  background: var(--yellow);
+  color: var(--ink);
+  padding: 0.3rem 0.7rem;
+}
+.tag.red { background: var(--red); color: #fff; }
+.tag.outline { background: none; border: 2px solid var(--ink); }
+.tag-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1.25rem 0 1.75rem; }
+
+/* ---------- hero ---------- */
+
+.hero { padding-top: 4.5rem; }
+.hero-lede { font-size: 1.2rem; color: var(--ink-soft); max-width: 56ch; }
+
+/* ---------- buttons ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 0.85rem 1.4rem;
+  border: 2px solid var(--ink);
+  text-decoration: none;
+  color: var(--ink);
+}
+.btn.solid { background: var(--ink); color: var(--bg); }
+.btn.solid:hover { background: var(--red); border-color: var(--red); color: #fff; }
+.btn.yellow { background: var(--yellow); border-color: var(--ink); }
+.btn.yellow:hover { background: var(--ink); color: var(--bg); }
+.btn-row { display: flex; flex-wrap: wrap; gap: 1rem; margin: 1.75rem 0 0; }
+
+/* ---------- cards ---------- */
+
+.card {
+  background: var(--surface);
+  border: 2px solid var(--ink);
+  padding: 1.6rem 1.75rem;
+}
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+
+.project-card {
+  background: var(--surface);
+  border: 2px solid var(--ink);
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  position: relative;
+}
+.project-stats { list-style: none; padding: 0; margin: 0.5rem 0; font-size: 0.9rem; }
+.project-stats li { padding: 0.3rem 0; border-top: 1px dashed var(--line); }
+.project-stats li:first-child { border-top: none; }
+.project-links a { font-weight: 700; }
+
+/* ---------- skills ---------- */
+
+.skill-group { margin-bottom: 2rem; }
+.pill-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.pill {
+  font-weight: 600;
+  font-size: 0.85rem;
+  background: var(--surface);
+  border: 2px solid var(--ink);
+  padding: 0.4rem 0.85rem;
+}
+
+/* ---------- contact ---------- */
+
+.contact-list { list-style: none; padding: 0; margin: 0; }
+.contact-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 1.25rem;
+  padding: 1.1rem 0;
+  border-top: 1px dashed var(--line);
+  font-size: 1.05rem;
+}
+.contact-list li:first-child { border-top: none; }
+.contact-list .label { font-weight: 700; width: 90px; flex-shrink: 0; font-size: 0.85rem; }
+
+.eyebrow {
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  display: block;
+  margin-bottom: 0.6rem;
+}
+
+footer { text-align: center; padding: 2.5rem 0; font-size: 0.85rem; color: var(--ink-soft); }
+
+/* ---------- responsive ---------- */
+
+@media (max-width: 780px) {
+  .navlinks {
+    position: absolute;
+    top: 68px;
+    left: 0;
+    right: 0;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    flex-direction: column;
+    gap: 0;
+    padding: 0.5rem 2rem 1rem;
+    display: none;
+  }
+  .navlinks.open { display: flex; }
+  .navlinks a { padding: 0.7rem 0; width: 100%; }
+  .menu-toggle { display: block; }
+  .grid-2 { grid-template-columns: 1fr; }
+  section { padding: 3.5rem 0; }
+}
